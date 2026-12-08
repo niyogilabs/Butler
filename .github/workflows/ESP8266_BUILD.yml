@@ -16,13 +16,14 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
-          python-version: '3.9'
+          python-version: '3.12'
 
       - name: Install ESP8266 RTOS SDK dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y git wget make gcc g++ flex bison gperf python3 python3-pip python3-setuptools
           pip3 install pyserial
+          pip3 install "setuptools<70"
 
       - name: Download ESP8266 RTOS SDK master latest
         run: |
